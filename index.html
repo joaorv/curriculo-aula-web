@@ -1,12 +1,408 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Teste</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>João Victor A Zanco — Currículo Online</title>
+<link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EEF1F6; --bg-alt:#E3E8F0; --surface:#FFFFFF;
+    --ink:#10233B; --ink-soft:#45566E;
+    --line:#C7D2E0; --accent:#1F6FEB; --accent-2:#F2A93B;
+    --accent-ink:#FFFFFF; --shadow: 0 10px 30px rgba(16,35,59,.08);
+  }
+  html[data-theme="dark"]{
+    --bg:#0B1220; --bg-alt:#101A2C; --surface:#131E33;
+    --ink:#E7ECF5; --ink-soft:#9FB0C9;
+    --line:#253449; --accent:#4C8DFF; --accent-2:#FFC15E;
+    --accent-ink:#0B1220; --shadow: 0 10px 30px rgba(0,0,0,.35);
+  }
+  *{transition: background-color .35s ease, border-color .35s ease, color .35s ease;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'Inter',sans-serif; line-height:1.65;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  ::selection{background:var(--accent); color:var(--accent-ink);}
+
+  /* Topbar */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .prompt{color:var(--ink-soft); font-size:.85rem;}
+  .prompt .path{color:var(--accent);}
+  #themeToggle{
+    border:1px solid var(--line); background:var(--surface); color:var(--ink);
+    border-radius:999px; padding:.4rem .9rem; font-size:.85rem;
+  }
+  #themeToggle:hover{border-color:var(--accent); color:var(--accent);}
+
+  .container-narrow{max-width:920px;}
+
+  /* Hero */
+  .hero{padding:5rem 0 3.5rem;}
+  .avatar-ring{
+    width:132px; height:132px; padding:5px;
+    border-radius:50%; background:conic-gradient(var(--accent), var(--accent-2), var(--accent));
+  }
+  .avatar-ring img{width:100%; height:100%; object-fit:cover; border:4px solid var(--bg);}
+  .hero h1{font-family:'JetBrains Mono',monospace; font-weight:800; letter-spacing:-1px; font-size:2.6rem;}
+  .role-line{color:var(--accent); font-family:'JetBrains Mono',monospace; font-weight:600;}
+  .status-badge{
+    border:1px solid var(--line); background:var(--surface); color:var(--ink-soft);
+    font-family:'JetBrains Mono',monospace; font-size:.78rem; padding:.3rem .7rem; border-radius:6px;
+  }
+
+  /* Section framing — eyebrow uses commit-hash style since content really is a version history */
+  section{padding:3.2rem 0;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:.78rem; color:var(--accent);
+    letter-spacing:.03em;
+  }
+  h2.section-title{font-family:'JetBrains Mono',monospace; font-weight:700; font-size:1.6rem; margin-bottom:1.6rem;}
+  .card-surface{
+    background:var(--surface); border:1px solid var(--line); border-radius:14px;
+    box-shadow:var(--shadow);
+  }
+
+  /* Skill chip groups */
+  .skill-group-title{font-family:'JetBrains Mono',monospace; font-size:.82rem; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.05em;}
+  .chip{
+    display:inline-flex; align-items:center; gap:.4rem;
+    border:1px solid var(--line); background:var(--bg-alt); color:var(--ink);
+    font-family:'JetBrains Mono',monospace; font-size:.82rem;
+    padding:.32rem .7rem; border-radius:7px; margin:.22rem .3rem .22rem 0;
+  }
+  .chip::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--accent); display:inline-block;}
+
+  /* Git-log timeline — signature element */
+  .git-log{position:relative; margin-left:10px;}
+  .git-log::before{
+    content:""; position:absolute; left:9px; top:6px; bottom:6px; width:2px; background:var(--line);
+  }
+  .commit{position:relative; padding-left:38px; margin-bottom:1.9rem;}
+  .commit:last-child{margin-bottom:0;}
+  .commit-node{
+    position:absolute; left:0; top:2px; width:20px; height:20px; border-radius:50%;
+    background:var(--surface); border:3px solid var(--accent); z-index:2;
+  }
+  .commit.job .commit-node{border-color:var(--accent-2);}
+  .commit-hash{font-family:'JetBrains Mono',monospace; font-size:.78rem; color:var(--accent);}
+  .commit.job .commit-hash{color:var(--accent-2);}
+  .commit-date{font-family:'JetBrains Mono',monospace; font-size:.78rem; color:var(--ink-soft);}
+  .commit-title{font-weight:700; margin:.15rem 0 .1rem;}
+  .commit-tag{
+    font-family:'JetBrains Mono',monospace; font-size:.7rem; padding:.1rem .5rem; border-radius:5px;
+    border:1px solid var(--line); color:var(--ink-soft); margin-left:.4rem;
+  }
+
+  /* Project repo cards */
+  .repo-card{padding:1.4rem 1.5rem; height:100%;}
+  .repo-card:hover{transform:translateY(-3px); border-color:var(--accent);}
+  .repo-card .repo-name{font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--accent);}
+  .repo-card p{color:var(--ink-soft); font-size:.93rem;}
+  .lang-dot{width:9px; height:9px; border-radius:50%; display:inline-block; margin-right:.35rem;}
+
+  /* Language bars */
+  .lang-row{margin-bottom:1rem;}
+  .lang-bar{height:8px; border-radius:5px; background:var(--bg-alt); overflow:hidden; border:1px solid var(--line);}
+  .lang-fill{height:100%; background:linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius:5px;}
+
+  /* Contact */
+  .contact-btn{
+    display:flex; align-items:center; gap:.7rem;
+    padding:.9rem 1.1rem; border-radius:12px;
+  }
+  .contact-btn i{font-size:1.25rem; color:var(--accent);}
+  .contact-btn .lbl{font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--ink-soft); display:block;}
+  .contact-btn .val{font-weight:600; color:var(--ink);}
+  .contact-btn:hover{border-color:var(--accent);}
+
+  footer{border-top:1px solid var(--line); padding:2rem 0; color:var(--ink-soft); font-size:.85rem;}
+
+  .reveal{opacity:0; transform:translateY(16px);}
+  .reveal.in{opacity:1; transform:translateY(0); transition:opacity .6s ease, transform .6s ease;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+    .reveal{opacity:1; transform:none;}
+  }
+</style>
 </head>
 <body>
-    <h1>Teste</h1>
-    <h2>Olá Mundo</h2>
+
+<div class="topbar py-2">
+  <div class="container container-narrow d-flex justify-content-between align-items-center">
+    <span class="prompt mono">joaorv<span class="path">@portfolio</span>:~$ <span id="typeTarget"></span><span id="cursor">▍</span></span>
+    <button id="themeToggle" class="mono"><i class="bi bi-moon-stars"></i> <span id="themeLabel">modo noturno</span></button>
+  </div>
+</div>
+
+<main class="container container-narrow">
+
+  <!-- HERO -->
+  <section class="hero reveal">
+    <div class="d-flex flex-column flex-sm-row align-items-center align-items-sm-start gap-4">
+      <div class="avatar-ring flex-shrink-0">
+        <img src="https://github.com/joaorv.png" alt="Foto de perfil de João Victor" class="rounded-circle">
+      </div>
+      <div>
+        <h1 class="mb-1">João Victor Aparecido Zanco</h1>
+        <p class="role-line mb-3">Engenharia de Software · 6º período · UNIRV</p>
+        <p class="mb-3" style="max-width:52ch;">
+          Estudante de Engenharia de Software buscando estágio ou posição júnior em
+          desenvolvimento de software ou suporte técnico. Gosto de resolver problemas com
+          código bem organizado — de Java a modelagem de banco de dados.
+        </p>
+        <div>
+          <span class="status-badge me-2"><i class="bi bi-check-circle-fill" style="color:var(--accent)"></i> disponível para estágio</span>
+          <span class="status-badge"><i class="bi bi-geo-alt"></i> Rio Verde, GO</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="reveal">
+    <p class="eyebrow mb-1"># sobre-mim</p>
+    <h2 class="section-title">Sobre mim</h2>
+    <div class="card-surface p-4">
+      <p class="mb-0">
+        Sou estudante do 6º período de Engenharia de Software na Universidade de Rio Verde (UNIRV),
+        com experiência em projetos acadêmicos e pessoais utilizando programação orientada a objetos,
+        modelagem de banco de dados e versionamento com Git/GitHub. Tenho interesse contínuo em
+        aprender novas tecnologias e busco uma oportunidade de estágio ou posição júnior em
+        desenvolvimento de software ou suporte técnico, onde possa aplicar e expandir esses conhecimentos
+        em um ambiente real de equipe.
+      </p>
+    </div>
+  </section>
+
+  <!-- HABILIDADES -->
+  <section class="reveal">
+    <p class="eyebrow mb-1"># habilidades</p>
+    <h2 class="section-title">Habilidades &amp; Conhecimentos</h2>
+    <div class="card-surface p-4">
+      <div class="mb-3">
+        <p class="skill-group-title mb-2">Linguagens</p>
+        <span class="chip">Java</span><span class="chip">C</span><span class="chip">SQL</span>
+        <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
+      </div>
+      <div class="mb-3">
+        <p class="skill-group-title mb-2">Banco de dados</p>
+        <span class="chip">PostgreSQL</span><span class="chip">Modelagem Relacional</span>
+      </div>
+      <div class="mb-3">
+        <p class="skill-group-title mb-2">Ferramentas</p>
+        <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">IntelliJ IDEA</span>
+        <span class="chip">VS Code</span><span class="chip">Maven</span><span class="chip">Postman</span>
+      </div>
+      <div class="mb-3">
+        <p class="skill-group-title mb-2">Conhecimentos</p>
+        <span class="chip">POO</span><span class="chip">Lógica de Programação</span>
+        <span class="chip">Versionamento de Código</span><span class="chip">Consultas SQL</span>
+        <span class="chip">Suporte Técnico</span><span class="chip">Instalação e Configuração de Softwares</span>
+      </div>
+      <div>
+        <p class="skill-group-title mb-2">Soft skills</p>
+        <span class="chip">Comunicação</span><span class="chip">Trabalho em Equipe</span>
+        <span class="chip">Organização</span><span class="chip">Proatividade</span>
+        <span class="chip">Aprendizado Contínuo</span><span class="chip">Resolução de Problemas</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMAÇÃO E EXPERIÊNCIA (git log timeline) -->
+  <section class="reveal">
+    <p class="eyebrow mb-1"># log --graph --all</p>
+    <h2 class="section-title">Formação &amp; Experiência</h2>
+    <div class="card-surface p-4">
+      <div class="git-log">
+
+        <div class="commit">
+          <div class="commit-node"></div>
+          <span class="commit-hash">a1c9f3e</span>
+          <span class="commit-date">2024 – atual</span>
+          <span class="commit-tag">formação</span>
+          <p class="commit-title mb-0">Engenharia de Software — UNIRV</p>
+          <p class="mb-0" style="color:var(--ink-soft);">Universidade de Rio Verde, 6º período.</p>
+        </div>
+
+        <div class="commit job">
+          <div class="commit-node"></div>
+          <span class="commit-hash">7bd21aa</span>
+          <span class="commit-date">2024 – atual</span>
+          <span class="commit-tag">experiência</span>
+          <p class="commit-title mb-0">Projetos Independentes em Tecnologia e Desenvolvimento de Software</p>
+          <p class="mb-0" style="color:var(--ink-soft);">
+            Desenvolvimento de aplicações em Java e PostgreSQL, consultas SQL, modelagem de banco de dados
+            e versionamento de código com Git/GitHub, em ambientes IntelliJ IDEA e VS Code.
+          </p>
+        </div>
+
+        <div class="commit">
+          <div class="commit-node"></div>
+          <span class="commit-hash">4e08c15</span>
+          <span class="commit-date">2023</span>
+          <span class="commit-tag">formação</span>
+          <p class="commit-title mb-0">Técnico em Segurança do Trabalho — SENAI</p>
+          <p class="mb-0" style="color:var(--ink-soft);">Concluído.</p>
+        </div>
+
+        <div class="commit job">
+          <div class="commit-node"></div>
+          <span class="commit-hash">2f6a930</span>
+          <span class="commit-date">set. 2018 – abr. 2020</span>
+          <span class="commit-tag">experiência</span>
+          <p class="commit-title mb-0">Jovem Aprendiz — Supermercado Economia</p>
+          <p class="mb-0" style="color:var(--ink-soft);">
+            Atendimento ao público, organização e reposição de mercadorias, apoio a rotinas administrativas
+            e participação no Programa de Aprendizagem em parceria com o SENAC.
+          </p>
+        </div>
+
+        <div class="commit">
+          <div class="commit-node"></div>
+          <span class="commit-hash">0a1de77</span>
+          <span class="commit-date">2020</span>
+          <span class="commit-tag">formação</span>
+          <p class="commit-title mb-0">Serviços Comerciais — SENAC (Programa de Aprendizagem)</p>
+          <p class="mb-0" style="color:var(--ink-soft);">Concluído.</p>
+        </div>
+
+        <div class="commit">
+          <div class="commit-node"></div>
+          <span class="commit-hash">9c40b52</span>
+          <span class="commit-date">2020</span>
+          <span class="commit-tag">formação</span>
+          <p class="commit-title mb-0">Ensino Médio — Colégio Estadual Martins Borges</p>
+          <p class="mb-0" style="color:var(--ink-soft);">Concluído.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section class="reveal">
+    <p class="eyebrow mb-1"># repositórios</p>
+    <h2 class="section-title">Projetos</h2>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <a href="https://github.com/joaorv/TaskTracker" target="_blank" rel="noopener" class="text-decoration-none">
+          <div class="card-surface repo-card">
+            <p class="repo-name mb-1"><i class="bi bi-journal-code"></i> TaskTracker</p>
+            <p class="mb-3">Sistema de Gerenciamento de Tarefas — aplicação em Java com persistência de dados
+              em JSON via Jackson, aplicando POO, tratamento de exceções e manipulação de arquivos.</p>
+            <div><span class="lang-dot" style="background:#B07219;"></span>Java
+              <span class="ms-3"><i class="bi bi-git"></i> Git &amp; GitHub</span></div>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6">
+        <a href="https://github.com/joaorv/cooperativa-agricola-db" target="_blank" rel="noopener" class="text-decoration-none">
+          <div class="card-surface repo-card">
+            <p class="repo-name mb-1"><i class="bi bi-database"></i> Banco de Dados — Cooperativa Agrícola</p>
+            <p class="mb-3">Projeto acadêmico de modelagem e implementação de banco de dados relacional,
+              incluindo consultas SQL, views e procedures.</p>
+            <div><span class="lang-dot" style="background:#336791;"></span>PostgreSQL
+              <span class="ms-3">Modelagem de Dados</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDIOMAS -->
+  <section class="reveal">
+    <p class="eyebrow mb-1"># idiomas</p>
+    <h2 class="section-title">Idiomas</h2>
+    <div class="card-surface p-4">
+      <div class="lang-row">
+        <div class="d-flex justify-content-between mono" style="font-size:.85rem;">
+          <span>Português</span><span>nativo</span>
+        </div>
+        <div class="lang-bar mt-1"><div class="lang-fill" style="width:100%"></div></div>
+      </div>
+      <div class="lang-row mb-0">
+        <div class="d-flex justify-content-between mono" style="font-size:.85rem;">
+          <span>Inglês</span><span>básico — leitura técnica</span>
+        </div>
+        <div class="lang-bar mt-1"><div class="lang-fill" style="width:35%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="reveal">
+    <p class="eyebrow mb-1"># contato</p>
+    <h2 class="section-title">Contato</h2>
+    <div class="row g-3">
+      <div class="col-sm-4">
+        <a href="mailto:joaorrv2@gmail.com" class="card-surface contact-btn text-decoration-none">
+          <i class="bi bi-envelope-fill"></i>
+          <span><span class="lbl">e-mail</span><span class="val">joaorrv2@gmail.com</span></span>
+        </a>
+      </div>
+      <div class="col-sm-4">
+        <a href="https://github.com/joaorv" target="_blank" rel="noopener" class="card-surface contact-btn text-decoration-none">
+          <i class="bi bi-github"></i>
+          <span><span class="lbl">github</span><span class="val">joaorv</span></span>
+        </a>
+      </div>
+      <div class="col-sm-4">
+        <a href="https://www.linkedin.com/in/jo%C3%A3o-victordev/" target="_blank" rel="noopener" class="card-surface contact-btn text-decoration-none">
+          <i class="bi bi-linkedin"></i>
+          <span><span class="lbl">linkedin</span><span class="val">João Victor</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="text-center">
+  <p class="mono mb-0">git commit -m "v1.0 do currículo online" · última atualização: agosto de 2026</p>
+</footer>
+
+<script>
+
+  const root = document.documentElement;
+  const toggleBtn = document.getElementById('themeToggle');
+  const themeLabel = document.getElementById('themeLabel');
+  const themeIcon = toggleBtn.querySelector('i');
+
+  function applyTheme(theme){
+    root.setAttribute('data-theme', theme);
+    localStorage.setItem('cv-theme', theme);
+    if(theme === 'dark'){
+      themeLabel.textContent = 'modo claro';
+      themeIcon.className = 'bi bi-sun-fill';
+    } else {
+      themeLabel.textContent = 'modo noturno';
+      themeIcon.className = 'bi bi-moon-stars';
+    }
+  }
+
+  const saved = localStorage.getItem('cv-theme')
+    || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  applyTheme(saved);
+
+  toggleBtn.addEventListener('click', () => {
+    const current = root.getAttribute('data-theme');
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+  });
+
+</script>
+
 </body>
 </html>
+
