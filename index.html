@@ -401,6 +401,18 @@
     applyTheme(current === 'dark' ? 'light' : 'dark');
   });
 
+  // Ativa os elementos com a classe .reveal ao entrarem na tela
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
 </script>
 
 </body>
