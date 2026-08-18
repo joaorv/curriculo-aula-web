@@ -135,6 +135,243 @@
     *{transition:none !important;}
     .reveal{opacity:1; transform:none;}
   }
+
+  /* Portabilidade Mobile*/
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+}
+
+@media (max-width: 576px) {
+
+    /* Container */
+    .container,
+    .container-narrow {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    /* Barra superior */
+    .topbar .container {
+        gap: 10px;
+    }
+
+    .prompt {
+        font-size: .68rem;
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    #themeToggle {
+        flex-shrink: 0;
+        padding: .35rem .65rem;
+        font-size: .72rem;
+    }
+
+    #themeLabel {
+        display: none;
+    }
+
+    /* Hero */
+    .hero {
+        padding: 3rem 0 2rem;
+    }
+
+    .avatar-ring {
+        width: 110px;
+        height: 110px;
+    }
+
+    .hero h1 {
+        font-size: clamp(1.65rem, 8vw, 2.2rem);
+        line-height: 1.15;
+        letter-spacing: -1px;
+        overflow-wrap: anywhere;
+    }
+
+    .role-line {
+        font-size: .85rem;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .hero p {
+        font-size: .95rem;
+    }
+
+    /* Badges */
+    .hero > div > div:last-child {
+        width: 100%;
+    }
+
+    .status-badge {
+        display: block;
+        width: fit-content;
+        max-width: 100%;
+        margin: 0 0 .5rem 0 !important;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    /* Seções */
+    section {
+        padding: 2.2rem 0;
+    }
+
+    h2.section-title {
+        font-size: 1.25rem;
+        line-height: 1.3;
+    }
+
+    /* Cards */
+    .card-surface {
+        border-radius: 12px;
+    }
+
+    .card-surface.p-4 {
+        padding: 1rem !important;
+    }
+
+    /* Skills */
+    .chip {
+        font-size: .75rem;
+        padding: .3rem .55rem;
+        margin: .18rem .15rem .18rem 0;
+    }
+
+    /* Timeline */
+    .git-log {
+        margin-left: 4px;
+    }
+
+    .commit {
+        padding-left: 30px;
+        margin-bottom: 1.7rem;
+    }
+
+    .commit-node {
+        width: 16px;
+        height: 16px;
+        border-width: 2px;
+    }
+
+    .git-log::before {
+        left: 7px;
+    }
+
+    .commit-hash,
+    .commit-date {
+        display: inline-block;
+        font-size: .7rem;
+        margin-bottom: .25rem;
+    }
+
+    .commit-tag {
+        display: inline-block;
+        margin-left: .2rem;
+        font-size: .65rem;
+    }
+
+    .commit-title {
+        font-size: .95rem;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    .commit p {
+        font-size: .88rem;
+        line-height: 1.55;
+    }
+
+    /* Projetos */
+    .repo-card {
+        padding: 1rem !important;
+    }
+
+    .repo-card .repo-name {
+        font-size: .9rem;
+        overflow-wrap: anywhere;
+    }
+
+    .repo-card p {
+        font-size: .86rem;
+    }
+
+    /* Idiomas */
+    .lang-row .d-flex {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    /* Contato */
+    .contact-btn {
+        padding: .8rem .9rem;
+        min-width: 0;
+    }
+
+    .contact-btn .val {
+        font-size: .85rem;
+        overflow-wrap: anywhere;
+    }
+
+    /* Rodapé */
+    footer {
+        padding: 1.5rem 16px;
+    }
+
+    footer p {
+        font-size: .7rem;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+}
+
+
+/* Celulares muito pequenos */
+@media (max-width: 360px) {
+
+    .container,
+    .container-narrow {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .hero h1 {
+        font-size: 1.5rem;
+    }
+
+    .role-line {
+        font-size: .78rem;
+    }
+
+    .prompt {
+        font-size: .6rem;
+    }
+
+    #themeToggle {
+        padding: .3rem .5rem;
+    }
+
+    h2.section-title {
+        font-size: 1.15rem;
+    }
+
+    .commit {
+        padding-left: 27px;
+    }
+}
+
 </style>
 </head>
 <body>
